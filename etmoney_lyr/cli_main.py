@@ -312,9 +312,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("status", help="check upstream reachability")
 
-    s = sub.add_parser("update", aliases=["upgrade"], help="Update through the owning package manager")
+    s = sub.add_parser(
+        "update", aliases=["upgrade"], help="Update through the owning package manager"
+    )
     s.add_argument("--check", action="store_true", help="Check without installing")
-    s.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="Emit JSON status")
+    s.add_argument(
+        "--json", action="store_true", default=argparse.SUPPRESS, help="Emit JSON status"
+    )
     return p
 
 
