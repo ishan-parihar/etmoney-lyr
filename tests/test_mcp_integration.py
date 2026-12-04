@@ -67,6 +67,14 @@ class FakeClient:
             return (fx / "gainers.html").read_text()
         raise AssertionError(f"unexpected html path {path}")
 
+    async def request(self, path: str, params=None):
+        self.calls.append(("REQ", path))
+
+        class _Resp:
+            status_code = 200
+
+        return _Resp()
+
     async def aclose(self):
         pass
 
